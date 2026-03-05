@@ -1,0 +1,95 @@
+{% extends 'store/base.html' %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+<div class="row">
+
+    <div class="col-md-6">
+        <img src="{{ product.image }}" 
+             class="img-fluid" 
+             alt="{{ product.name }}">
+    </div>
+
+    <div class="col-md-6">
+        <h1>{{ product.name }}</h1>
+        <p>{{ product.description }}</p>
+        <h3>${{ product.price }}</h3>
+
+       <form method="post" action="{% url 'store:add_to_cart' product.pk %}">
+            {% csrf_token %}
+
+           <div class="form-group">
+                <label for="quantity">Quantity</label>
+                <input type="number" 
+                       id="quantity" 
+                       name="quantity" 
+                       class="form-control" 
+                       value="1" 
+                       min="1">
+            </div>
+{% comment %} <input type="number" name="quantity" value="1" min="1"> {% endcomment %}
+
+            <button type="submit" class="btn btn-success mt-2">
+                Add to Cart
+            </button>
+        </form>
+    </div>
+<div class="row mt-4">
+    <div class="col-md-12">
+        <h2>Reviews</h2>
+
+        {% for review in reviews %}
+            <div class="card mb-3 shadow-sm">
+                <div class="card-body">
+
+                    <!-- Review Title -->
+                    <h5 class="card-title">
+                        {{ review.title }}
+                    </h5>
+
+                    <!-- Rating -->
+                    <h6 class="card-subtitle mb-2 text-muted">
+                        Rating: {{ review.rating }}/5
+                    </h6>
+
+                    <!-- Review Text -->
+                    <p class="card-text">
+                        {{ review.review_text }}
+                    </p>
+                    {% if review.product_image %}
+                        <img src='{{review.product_image.url}}' class="img-fluid" alt="product_image" style="max-width:380px;">
+                    {% endif %}
+                    <!-- User + Date -->
+                    <p class="card-text">
+                        <small class="text-muted">
+                            Reviewed by {{ review.user.username }}
+                            {% if review.created_at %}
+                                on {{ review.created_at|date:"M d, Y" }}
+                            {% endif %}
+                        </small>
+                    </p>
+
+                </div>
+            </div>
+
+        {% empty %}
+            <div class="alert alert-info">
+                No reviews yet.
+            </div>
+        {% endfor %}
+    </div>
+</div>
+<div class="row mt-4">
+    <div class="col-md-12">
+        <h2>Write a review</h2>
+       <form method="post" action="{% url 'store:create_product_review' product.pk %}" enctype='multipart/form-data'>
+    {% csrf_token %}
+    {{ forms.as_p }}
+    <button type="submit" class="btn btn-primary mt-2">Submit</button>
+</form>
+    </div>
+</div>
+</div>
+
+{% endblock %}
