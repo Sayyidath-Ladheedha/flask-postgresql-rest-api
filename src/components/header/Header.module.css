@@ -1,0 +1,43 @@
+.header {
+    margin-top: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #ffffff;
+  padding: 12px 20px;
+  border-bottom: 1px solid #ddd;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.logoSection {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  width: 80px;
+  height: 70px;
+}
+
+.brand {
+  font-size: 24px;
+  font-weight: bold;
+  color: rgb(209, 132, 132);
+}
+
+.nav {
+  display: flex;
+  gap: 20px;
+}
+
+.navLink {
+  text-decoration: none;
+  color:  rosybrown;
+  font-size: 18px;
+  transition: color 0.3s;
+}
+
+.navLink:hover {
+  color: #d9534f;
+}

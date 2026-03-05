@@ -1,0 +1,122 @@
+.content{
+  margin: 10px;
+
+  
+}
+.card {
+   display: flex;
+  flex-direction: column;
+  /* height: 100%;  */
+   /* display: flex;
+  flex-direction: column;
+  justify-content: space-between;  */
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  width: 250px;
+  /* transition: 0.3s; */
+  padding: 25px;
+  height: 500px; 
+    /* background-color: #FFEFEF;  */
+  /* height: auto;   */
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.image {
+  width: 90%;
+height: 180px;
+  object-fit: contain;
+  padding: 10px;
+}
+
+.cardContent {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  justify-content: space-between;
+}
+
+
+.title {
+  /* font-size: 18px; */
+   color: #111111;
+  /* margin: 10px 0; */
+   font-size: 18px;
+  font-weight: bold;
+  flex-grow: 1; 
+   min-height: 50px;          
+  max-height: 50px;
+  /* padding: 15px; */
+  overflow: hidden;  
+}
+.description{
+ 
+       font-size: 14px;
+  /* color: #555; */
+   color: #555555;
+  margin: 5px 0;
+
+  height: 60px;        
+  overflow: hidden;  
+}
+ .ratingBox {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ratingNumber {
+  color: #111;
+  font-size: 14px;
+}
+
+.stars {
+  position: relative;
+  display: inline-block;
+  font-size: 18px;
+  color: #ccc;
+  line-height: 1;
+}
+
+.stars::before {
+  content: "★★★★★";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--star-width, 0%);
+  color: #f0a500;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.reviewCount {
+  color: #007185;
+  font-size: 13px;
+}
+
+.price {
+    color: #B12704; 
+  font-size: 30px;
+  margin-top: 10px;
+}
+
+.addBtn {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: auto; 
+  width: 100%;
+  background-color: #007bff;
+}
+
+.addBtn:hover {
+  background-color: #0056b3;
+}
